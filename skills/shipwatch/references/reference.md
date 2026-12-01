@@ -45,6 +45,9 @@ it; `-j`, `--poll` and `-v` after the command are a usage error.
 | 4 | No build to wait for (no build exists, nothing was pushed, no build started in time) |
 | 5 | Setup problem: missing configuration, Jenkins unreachable, authentication failed, or `require` not met |
 
+A multibranch branch that Jenkins has never built has no branch job yet; `wait`, `status` and `why`
+treat it like a job without builds (exit 4, `job <job> has no builds`).
+
 ## Commands
 
 ### `shipwatch push [options] [git push args…]`
