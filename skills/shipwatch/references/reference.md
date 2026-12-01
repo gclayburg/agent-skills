@@ -285,8 +285,13 @@ stages folded into `━ … done · +N quick stages` lines; `┌ … · N parall
 `└ … slowest …` group lines; a `↳` line with the first error of a failed stage); and a sticky
 area redrawn every second from memory: one thread row per running stage, the progress line
 `IN_PROGRESS Job <job> #<n> [bar] <pct>% <elapsed> / ~<estimate>`, and other running or
-queued builds of the project. On completion: `Jenkins result for <job> #<n>: <RESULT>`, the
-test totals and, for a non-`SUCCESS` result, the failure brief. Ctrl-C restores the terminal,
+queued builds of the project. On completion: `Jenkins result for <job> #<n>: <RESULT>`, a total
+time line (`took 22m 36s  21:58:24 → 22:21:00 · estimate ~24m 07s (1m 30s faster) · queued 3s`;
+`after <elapsed>  started … · still running` for a bailed build), the test totals and, for a
+non-`SUCCESS` result, the failure brief. On a color terminal the clock at the start of each stage
+and group line shows the stage's result: green success, white-on-red block failed,
+black-on-yellow block unstable, magenta aborted, dim not built; lines without a result (`┌`,
+poll errors) stay plain. The result word is colored the same way. Ctrl-C restores the terminal,
 prints `Resume with: shipwatch -j <job> watch` and exits 130. On a non-TTY (or with
 `--plain`) only the header, stage lines and completion lines are printed.
 
