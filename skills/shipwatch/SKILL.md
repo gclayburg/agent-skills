@@ -34,6 +34,7 @@ to the user. Installing shipwatch is the user's job: point them to
 | Wait until the build finished and nothing is queued (safe to push) | `shipwatch wait --queue` |
 | Is my commit green? | `shipwatch status --head` |
 | What did the latest builds do? | `shipwatch status -n 5` |
+| What state is every branch of the project in? | `shipwatch branches` |
 | Why did a build fail? | `shipwatch why` |
 | Read one stage's log | `shipwatch log --stage 'Deploy news gateway' --tail 200` |
 | Search the whole build log | `shipwatch log --grep 'FAIL' -C 2` |
@@ -46,7 +47,7 @@ to the user. Installing shipwatch is the user's job: point them to
 
 `push` and `build` already follow the build to the end; do not run anything else to
 watch it. `status`, `wait`, `why` and the other build commands look at one job (this
-branch's); `agents` and `queue` are server-wide. The server is idle when the `agents` summary
+branch's); `branches` covers every branch of the project; `agents` and `queue` are server-wide. The server is idle when the `agents` summary
 ends `no builds running` and `queue` prints `Queue: empty`. Use `-j <job>` **before** the command for another job:
 `shipwatch -j phandlemono/main why 484`.
 

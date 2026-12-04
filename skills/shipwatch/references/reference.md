@@ -142,6 +142,29 @@ SUCCESS      #501   37m 28s   2026-11-30 11:50  cb8207a Merge PH0383 review foll
   than the newest build come first; commits older than every listed build come last.
 - `--gitlog` cannot be combined with `--json` or `--head`. Exit code as `status`.
 
+### `shipwatch branches`
+
+The latest build of every branch of the job's multibranch project, from one Jenkins request. The
+project is the part of the job before the first `/`, so `-j phandlemono` and `-j phandlemono/main`
+list the same branches; the current git branch is not needed.
+
+```
+IN_PROGRESS  #12    2026-12-03 17:01  PH0391-seen-status
+SUCCESS      #509   2026-12-02 19:45  main
+FAILURE      #3     2026-11-30 09:12  claude/gateway-spike
+NONE         -                        PH0399-never-built
+```
+
+One line per branch, no header: result, build number, build start (local time), branch name.
+Newest build first, branches with no build last, ties by name. The result is `IN_PROGRESS` while the
+latest build runs, else its Jenkins result (`SUCCESS`, `FAILURE`, `UNSTABLE`, `ABORTED`,
+`NOT_BUILT`); `UNKNOWN` when a finished record carries none; `NONE` when the branch has never been
+built. Branch names are decoded (`claude/x`, not Jenkins' `claude%2Fx`), so each one works in
+`-j <job>/<branch>`. At most 100 lines without `--full`. `--json` (never capped): `{"job",
+"branches": [{"branch", "job", "number", "result", "building", "timestamp"}]}`, `timestamp` in
+RFC 3339 UTC and `""` with `number` 0 for a branch never built. Exit 0 when branches are listed, 1
+when the job is not a multibranch project, 4 when it has no branches.
+
 ### `shipwatch why [<build>] [options]`
 
 The failure brief (at most 40 lines; `--full` removes the caps):
